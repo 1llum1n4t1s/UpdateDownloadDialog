@@ -12,8 +12,15 @@ Avalonia 12 上で動く **Velopack 自動更新ダイアログ** の再利用�
 # ソリューション全体ビルド（ライブラリ + DemoApp + 回帰テスト）
 dotnet build VelopackUpdateDialog.Avalonia.slnx -c Release
 
-# ダウンロード終了・適用開始・Window close の競合と終了後 callback の回帰テスト
-dotnet run --project tests/VelopackUpdateDialog.Avalonia.RegressionTests/VelopackUpdateDialog.Avalonia.RegressionTests.csproj -c Release
+# 回帰テスト（xUnit v3 + Avalonia.Headless。ダウンロード終了・適用開始・Window close の競合、終了後 callback、ShowAsync の Window 経路、ApplyOptions）
+dotnet test --project tests/VelopackUpdateDialog.Avalonia.RegressionTests/VelopackUpdateDialog.Avalonia.RegressionTests.csproj -c Release
+
+# 1件・1クラスだけ実行（xUnit v3 のフィルター。ワイルドカード可）
+dotnet test --project tests/VelopackUpdateDialog.Avalonia.RegressionTests/VelopackUpdateDialog.Avalonia.RegressionTests.csproj -c Release -- --filter-method "*ACloseThatWinsBeforeApplyStarts_NeverCallsApply"
+dotnet test --project tests/VelopackUpdateDialog.Avalonia.RegressionTests/VelopackUpdateDialog.Avalonia.RegressionTests.csproj -c Release -- --filter-class "VelopackUpdateDialog.ApplyOptionsTests"
+
+# 実行順のシャッフル（環境変数 REGRESSION_TESTS_SEED の整数を種に、コレクションとテストの順を入れ替える。未設定なら既定の順）
+$env:REGRESSION_TESTS_SEED = '12345'; dotnet test --project tests/VelopackUpdateDialog.Avalonia.RegressionTests/VelopackUpdateDialog.Avalonia.RegressionTests.csproj -c Release
 
 # DemoApp を起動して各状態のダイアログを目視確認
 dotnet run --project samples/DemoApp/DemoApp.csproj
@@ -27,6 +34,7 @@ gh workflow run publish.yml --ref vx.y.z
 
 - **.NET SDK の選択基準は [global.json](global.json) の `11.0.100` で、`latestFeature` ロールフォワードを許可**する。TFM は `net11.0`。
 - 競合とタスク寿命は回帰テストを実行し、表示・操作は DemoApp の目視（`OnShowAvailable` 等のボタンで各 `UpdateState` を再現）で確認する。
+- **`dotnet test` は `global.json` の `test.runner = Microsoft.Testing.Platform` で動く**（.NET 10 SDK 以降は xUnit v3 を VSTest で走らせられないため）。プロジェクトは `--project` で指定し、フィルターは `--` の後ろに `--filter-method` / `--filter-class` などを渡す。xUnit は `xunit.v3` 3.2.2 に固定している（`Avalonia.Headless.XUnit` 12.2.1 が 3.2.x の内部 API に依存し、4.x では探索時に MissingMethodException になる）。Avalonia を使うテストは `[AvaloniaFact]` にして `[Collection(AvaloniaWindowCollection.Name)]` で直列化する。バグの固定テストと、正しい挙動を表す `[Fact(Skip = "bug: …")]` を対にする。
 - `TreatWarningsAsErrors=true` + `EnforceCodeStyleInBuild=true`（[Directory.Build.props](Directory.Build.props)）のため、警告とエラーレベルのコードスタイル違反はビルドを失敗させる。[.editorconfig](.editorconfig) のスタイル（file-scoped namespace / using は namespace 外 / `var` は型が自明なときのみ / private フィールドは `_camelCase` / 中括弧必須）に従う。
 
 ## 最重要の非自明ポイント
@@ -60,7 +68,7 @@ gh workflow run publish.yml --ref vx.y.z
 |---|---|
 | `src/VelopackUpdateDialog.Avalonia/` | ライブラリ本体（`Models/` `ViewModels/` `Controls/` `Windows/` `Themes/` `Util/`） |
 | `samples/DemoApp/` | 各状態を再現する目視確認用 Avalonia アプリ |
-| `tests/VelopackUpdateDialog.Avalonia.RegressionTests/` | ダウンロード・適用・終了順序を決定的に再現する実行型回帰テスト |
+| `tests/VelopackUpdateDialog.Avalonia.RegressionTests/` | xUnit v3 + Avalonia.Headless の回帰テスト（ダウンロード・適用・終了順序の決定的な再現、ShowAsync の Window 経路、ApplyOptions） |
 | `DESIGN.md` | 現在の構造、責務、データフロー、不変条件、設計判断の正本 |
 | `Directory.Build.props` | バージョン・パッケージメタデータ・共通ビルド設定の一元管理 |
 | `artifacts/` | `dotnet pack` 出力先 |

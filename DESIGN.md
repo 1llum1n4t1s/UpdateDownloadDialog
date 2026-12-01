@@ -19,7 +19,7 @@
 | `Models/` | 状態、結果、Window モード、内部既定値の型定義 | UI と Velopack の処理を持たない |
 | `Themes/` / `AcrylicFallbackHelper` | 共通スタイルと Custom chrome の背景切替 | System chrome ではソリッド背景を使い、RDP・透明効果無効・acrylic 非許可時も不透明背景へフォールバックする。acrylic 非許可時は OS 状態を照会せず、RDP 時は透明効果のレジストリを照会しない |
 | `samples/DemoApp` | 各状態、テーマ、Window モード、文字列差し替えの目視確認 | 配布パッケージには含まれない |
-| `tests/VelopackUpdateDialog.Avalonia.RegressionTests` | ダウンロード完了・適用開始・Window close の順序と終了後 callback 抑止の回帰確認 | 実際の更新適用や UI 表示は行わず、internal のテスト境界から決定的に競合を再現する |
+| `tests/VelopackUpdateDialog.Avalonia.RegressionTests` | ダウンロード完了・適用開始・Window close の順序と終了後 callback 抑止、`ShowAsync` の Window 生成後の経路、`ApplyOptions` の回帰確認（xUnit v3 + Avalonia.Headless） | 実際の更新適用やネットワークは行わず、`UpdateManager` の fake と internal のテスト境界から決定的に競合を再現する。Window は Headless プラットフォームで生成する。Window を扱うテストは同じ collection で直列化し、ViewModel だけのテストはクラス単位で並列に動く |
 
 外部依存の境界は次のとおり。
 
@@ -102,7 +102,7 @@ Downloading -> 適用・再起動 | Available（キャンセル） | Failed
 
 ## ビルド・検証・配布の境界
 
-`VelopackUpdateDialog.Avalonia.slnx` は配布ライブラリ、DemoApp、実行型回帰テストから成る。ローカルのビルド・回帰テスト・目視確認の手順は [AGENTS.md](AGENTS.md#ビルド--実行コマンド) を参照する。
+`VelopackUpdateDialog.Avalonia.slnx` は配布ライブラリ、DemoApp、xUnit v3 の回帰テストから成る。回帰テストは `global.json` の `test.runner` で Microsoft.Testing.Platform を選び、`dotnet test --project` で実行する。テスト系パッケージは回帰テストプロジェクトだけが参照し、配布ライブラリの依存へ混ざらない。ローカルのビルド・回帰テスト・目視確認の手順は [AGENTS.md](AGENTS.md#ビルド--実行コマンド) を参照する。
 
 パッケージメタデータと製品バージョンは `Directory.Build.props` に集約され、pack 出力は `artifacts/` に置かれる。main のコミットに付けた軽量タグ `vX.Y.Z` の push または手動実行で GitHub Actions が、先頭でタグであること・厳密な形・軽量タグが実行 commit を指すこと・既定ブランチの祖先であること・`Directory.Build.props` の版との一致を検査し、配布ライブラリと回帰テストをまとめて build し、その成果物で回帰テストと pack を行う。workflow は第三者 Action に依存せず、固定 SHA の commit を checkout し（detached HEAD のため SourceLink は branch を nuspec へ記録しない）、SHA-256 を照合した公式インストーラーで .NET を導入する。NuGet.org Trusted Publishing では GitHub OIDC トークンから取得した短期資格情報だけを使って公開する。CI は DemoApp の build と目視確認を行わない。公開の成立条件は次のとおりで、照合に失敗した成果物は送信しない。
 
