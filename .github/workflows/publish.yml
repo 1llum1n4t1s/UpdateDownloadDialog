@@ -79,7 +79,9 @@ jobs:
           $installer = Join-Path $env:RUNNER_TEMP 'dotnet-install.ps1'
           Invoke-WebRequest 'https://raw.githubusercontent.com/actions/setup-dotnet/0f4a354dd5547a28c70b7853dbd95d5b67886e73/externals/install-dotnet.ps1' -OutFile $installer
           if ((Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash -ne '718A265CA5AE2ACEE0FC1E8B5146E32A8D535F8D666E3F7C875D9606C3753987') { throw 'Pinned .NET installer SHA-256 mismatch.' }
-          & $installer -Channel 11.0 -InstallDir $installRoot -NoPath
+          # global.json の SDK pin と同じ版で公開物を作る (dependency-validation と揃える)
+          $sdkVersion = (Get-Content -LiteralPath global.json -Raw | ConvertFrom-Json).sdk.version
+          & $installer -Version $sdkVersion -InstallDir $installRoot -NoPath
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           "DOTNET_ROOT=$installRoot" >> $env:GITHUB_ENV
           $installRoot >> $env:GITHUB_PATH
