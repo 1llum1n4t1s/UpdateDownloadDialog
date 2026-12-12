@@ -10,7 +10,7 @@ dotnet test --project tests/VelopackUpdateDialog.Avalonia.RegressionTests/Velopa
 dotnet run --project samples/DemoApp/DemoApp.csproj   # 各状態の目視確認
 ```
 
-- SDK は [global.json](global.json) の `11.0.100`（`latestFeature` 許可）、TFM は `net11.0`。
+- SDK は [global.json](global.json) の `11.0.101`（`latestFeature` 許可）、TFM は `net11.0`。
 - 競合とタスク寿命は回帰テスト、表示・操作は DemoApp で確認する。
 - テストの絞り込み・シャッフル・規約を使う前に [docs/agents/testing.md](docs/agents/testing.md) を読む。
 - コードを書く前に [docs/agents/code-style.md](docs/agents/code-style.md) を読む（警告はビルドエラー）。
