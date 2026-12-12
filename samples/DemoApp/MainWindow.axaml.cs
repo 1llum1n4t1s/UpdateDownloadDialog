@@ -145,7 +145,6 @@ public partial class MainWindow : Window
         {
             Strings = new JapaneseStrings(),
         };
-        options.VersionIgnored += tag => ResultLabel.Text = $"無視されたバージョン: {tag}";
         ShowWithState(UpdateState.Available, vm => vm.AvailableTagName = "v1.0.77", options);
     }
 }

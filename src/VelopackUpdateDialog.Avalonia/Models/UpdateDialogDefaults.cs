@@ -8,12 +8,15 @@ namespace VelopackUpdateDialog;
 /// </summary>
 internal static class UpdateDialogDefaults
 {
-    /// <summary>500px のダウンロード進捗バーと左右余白を収める最小ウィンドウ幅。</summary>
-    public const double ContentMinWidth = 540;
+    /// <summary>
+    /// 既定のウィンドウ幅。本文幅 398px + 面の枠線 1px×2 + 本文の左右余白 24px×2 + 面の左右余白 6px×2。
+    /// Fixed モード (InitialSize なし) ではこの幅に固定し、状態遷移でウィンドウが揺れないようにする。
+    /// </summary>
+    public const double ContentWidth = 460;
 
     /// <summary>Resizable モードのデフォルト初期サイズ。</summary>
-    public static readonly Size InitialSize = new(ContentMinWidth, 200);
+    public static readonly Size InitialSize = new(ContentWidth, 200);
 
     /// <summary>Resizable モードのデフォルト最小サイズ。</summary>
-    public static readonly Size MinSize = new(ContentMinWidth, 120);
+    public static readonly Size MinSize = new(ContentWidth, 120);
 }

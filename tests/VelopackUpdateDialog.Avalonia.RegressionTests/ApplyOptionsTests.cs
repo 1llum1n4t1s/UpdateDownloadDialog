@@ -51,23 +51,12 @@ public class ApplyOptionsTests
     }
 
     [AvaloniaFact]
-    public void AFixedWindowWithoutAnInitialSizeOffMacOs_HasNoMinimumWidth()
+    public void AFixedWindowWithoutAnInitialSize_PinsTheWidthSoStateChangesDoNotResizeIt()
     {
-        Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS adds a minimum width floor; covered by the macOS test");
-
         var window = CreateWindow(new UpdateDialogOptions { ResizeMode = WindowResizeMode.Fixed });
 
-        Assert.Equal(0, window.MinWidth);
-    }
-
-    [AvaloniaFact]
-    public void AFixedWindowWithoutAnInitialSizeOnMacOs_FloorsTheWidthAtTheContentMinimum()
-    {
-        Assert.SkipUnless(OperatingSystem.IsMacOS(), "the minimum width floor exists only on macOS");
-
-        var window = CreateWindow(new UpdateDialogOptions { ResizeMode = WindowResizeMode.Fixed });
-
-        Assert.Equal(UpdateDialogDefaults.ContentMinWidth, window.MinWidth);
+        Assert.Equal(UpdateDialogDefaults.ContentWidth, window.MinWidth);
+        Assert.Equal(UpdateDialogDefaults.ContentWidth, window.MaxWidth);
     }
 
     [AvaloniaFact]

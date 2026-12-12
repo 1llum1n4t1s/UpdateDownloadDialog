@@ -63,10 +63,16 @@ public class CloseGateTests
     {
         var manager = new ControlledUpdateManager();
         var options = new UpdateDialogOptions { AllowCloseDuringDownload = false };
+        var warnings = new List<string>();
         using var viewModel = CreateViewModel(manager, _ => { }, options);
         viewModel.SetAvailable(CreateUpdateInfo());
         var downloadTask = viewModel.DownloadAndApplyAsync();
         await manager.DownloadStarted.Within();
+        options.LogEmitted += entry =>
+        {
+            if (entry.Level == UpdateDialogLogLevel.Warning)
+                warnings.Add(entry.Message);
+        };
 
         var acceptedWhileDisallowed = viewModel.TryOnClosing();
         options.AllowCloseDuringDownload = true;
@@ -75,6 +81,7 @@ public class CloseGateTests
         await downloadTask.Within();
 
         Assert.False(acceptedWhileDisallowed);
+        Assert.Equal(["Close was rejected because AllowCloseDuringDownload is false and a download is in progress."], warnings);
         Assert.True(acceptedWhenAllowed);
         Assert.Equal(UpdateOutcome.Cancelled, viewModel.FinalOutcome);
     }

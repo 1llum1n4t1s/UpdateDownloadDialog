@@ -42,48 +42,43 @@
     <Grid RowDefinitions="Auto,*">
 
       <!-- カスタム タイトルバー (ChromeMode == Custom 時) -->
-      <Grid Grid.Row="0" Height="28" x:Name="CustomTitleBar">
-        <Border Background="Transparent"
-                PointerPressed="OnTitleBarPointerPressed"/>
-
-        <Path Width="14" Height="14"
-              Margin="10,0,0,0"
-              Stretch="Uniform"
-              HorizontalAlignment="Left"
-              VerticalAlignment="Center"
-              Data="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zM12 7l4 4h-3v4h-2v-4H8l4-4z"
-              Fill="{DynamicResource UpdateDialog.ForegroundBrush}"/>
-
-        <TextBlock FontWeight="Bold"
+      <Grid Grid.Row="0" Height="32" x:Name="CustomTitleBar"
+            ColumnDefinitions="*,Auto"
+            Background="Transparent"
+            PointerPressed="OnTitleBarPointerPressed">
+        <TextBlock Margin="16,0,10,0"
+                   FontSize="12.5"
+                   FontWeight="SemiBold"
                    Text="{Binding Strings.Title}"
                    Foreground="{DynamicResource UpdateDialog.ForegroundBrush}"
-                   HorizontalAlignment="Center"
                    VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis"
                    IsHitTestVisible="False"/>
 
         <Button x:Name="BtnClose"
+                Grid.Column="1"
                 AutomationProperties.Name="{Binding Strings.Close}"
                 Classes="titlebar-close"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Stretch"
-                Width="46"
-                Padding="0"
-                Background="Transparent"
-                BorderThickness="0"
-                Foreground="{DynamicResource UpdateDialog.ForegroundBrush}"
                 Click="OnCloseClicked">
           <Path Width="10" Height="10"
                 Stretch="Uniform"
-                Stroke="{DynamicResource UpdateDialog.ForegroundBrush}"
-                StrokeThickness="1.2"
-                Data="M 0,0 L 10,10 M 10,0 L 0,10"/>
+                Fill="{Binding $parent[Button].Foreground}"
+                Data="M0,0 L1,0 L10,9 L10,10 L9,10 L0,1 Z M9,0 L10,0 L10,1 L1,10 L0,10 L0,9 Z"/>
         </Button>
       </Grid>
 
-      <!-- 本体 -->
-      <vm:UpdateDialogView Grid.Row="1"
-                         x:Name="DialogBody"
-                         DataContext="{Binding}"/>
+      <!-- 本体: 角丸の面に本文と操作領域を収める -->
+      <Border Grid.Row="1"
+              x:Name="DialogSurface"
+              Margin="6,0,6,6"
+              CornerRadius="14"
+              ClipToBounds="True"
+              BorderThickness="1"
+              BorderBrush="{DynamicResource UpdateDialog.BorderBrush}"
+              Background="{DynamicResource UpdateDialog.SurfaceBrush}">
+        <vm:UpdateDialogView x:Name="DialogBody"
+                             DataContext="{Binding}"/>
+      </Border>
 
     </Grid>
   </Panel>

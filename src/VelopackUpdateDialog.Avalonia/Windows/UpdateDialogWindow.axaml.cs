@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -277,6 +278,7 @@ public partial class UpdateDialogWindow : Window
                 ExtendClientAreaToDecorationsHint = false;
                 WindowDecorations = WindowDecorations.Full;
                 CustomTitleBar.IsVisible = false;
+                DialogSurface.Margin = new Thickness(6);
                 TransparencyLevelHint = [WindowTransparencyLevel.None];
                 AcrylicBackdrop.IsVisible = false;
                 SolidBackdrop.IsVisible = true;
@@ -303,14 +305,14 @@ public partial class UpdateDialogWindow : Window
                     Width = fixedSize.Width;
                     Height = fixedSize.Height;
                 }
-                else if (OperatingSystem.IsMacOS())
+                else
                 {
-                    // macOS は SizeToContent の measure がタイミング依存で、状態遷移
-                    // (Checking→Available 等) や初回 measure で幅を racy に狭く取り違えて
-                    // 横クリップを間欠的に起こす。最小幅の床を入れると、狭く出た値も
-                    // この床まで持ち上がって全状態が同一幅に揃い、遷移時の再サイズ
-                    // (= レースの発火点) が消える。高さは従来どおりコンテンツに追従させる。
-                    MinWidth = UpdateDialogDefaults.ContentMinWidth;
+                    // 幅を全状態で固定し、状態遷移 (Checking→UpToDate 等) のたびに
+                    // ウィンドウ幅が変わって揺れるのを防ぐ。高さはコンテンツに追従させる
+                    // (本文の最小高さと操作領域の高さは UpdateDialogView 側で確保している)。
+                    // macOS の SizeToContent が幅を racy に狭く取り違える問題もこの固定で避けられる。
+                    MinWidth = UpdateDialogDefaults.ContentWidth;
+                    MaxWidth = UpdateDialogDefaults.ContentWidth;
                 }
                 break;
 

@@ -34,12 +34,11 @@ var options = new UpdateDialogOptions
     ResizeMode = WindowResizeMode.Fixed,    // 既定。可変は Resizable + InitialSize / MinSize / MaxSize
     ChromeMode = WindowChromeMode.Custom,   // OS フレームなら System
     AccentBrush = Brushes.DodgerBlue,
-    AllowIgnoreVersion = true,
     AllowCloseDuringDownload = true,
     SuppressUpToDateOnAutoCheck = true,     // false なら最新版でも表示
     IgnoredTagName = Preferences.IgnoreUpdateTag,   // 自動チェック時、このタグの更新を無視
 };
-options.VersionIgnored += tag => Preferences.IgnoreUpdateTag = tag;  // 「無視」の永続化
+// VersionIgnored は View/ViewModel 層でホストが IgnoreCurrentAvailable() を呼んだときだけ発火する（ShowAsync では発火しない）
 options.ErrorOccurred += ex => HandleUpdateFailure(ex);
 
 var result = await UpdateDialogWindow.ShowAsync(parentWindow, mgr, options, manualCheck: true);
@@ -77,7 +76,7 @@ await vm.CheckAsync();
 
 ## 動作
 
-状態: `Idle`・`Checking`（スピナー）→ `Available`（バッジ + 「ダウンロードしてインストール」/「このバージョンを無視」）→ `Downloading`（進捗 0-100）、または `UpToDate` / `Failed`（`ErrorOccurred` で 1 回通知）。ダウンロード完了後は `ApplyUpdatesAndRestart` を自動で呼ぶ。
+状態: `Idle`・`Checking`（スピナー）→ `Available`（バッジ + 「ダウンロードしてインストール」。操作ボタンは常に 1 個で、見送りはタイトルバーの閉じるか Esc）→ `Downloading`（進捗 0-100）、または `UpToDate` / `Failed`（`ErrorOccurred` で 1 回通知）。ダウンロード完了後は `ApplyUpdatesAndRestart` を自動で呼ぶ。
 
 | | 手動 (`manualCheck: true`) | 自動 (`false`) |
 |---|---|---|

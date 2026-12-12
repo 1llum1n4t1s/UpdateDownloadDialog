@@ -86,7 +86,7 @@ public sealed partial class UpdateDialogViewModel : ObservableObject, IDisposabl
     /// <summary>アクセントカラー。null の場合はテーマ既定。</summary>
     public IBrush? AccentBrush => Options.AccentBrush;
 
-    /// <summary>「無視」ボタンの表示可否。</summary>
+    /// <summary><see cref="UpdateDialogOptions.AllowIgnoreVersion"/> の値。ダイアログには無視ボタンを表示しない。</summary>
     public bool AllowIgnoreVersion => Options.AllowIgnoreVersion;
 
     /// <summary>現在の状態。</summary>
@@ -444,7 +444,13 @@ public sealed partial class UpdateDialogViewModel : ObservableObject, IDisposabl
             var wasDownloading = State == UpdateState.Downloading
                 && FinalOutcome == UpdateOutcome.Closed;
             if (!Options.AllowCloseDuringDownload && wasDownloading)
+            {
+                // Esc や閉じるが効かない理由をホストがログで切り分けられるようにする。
+                Options.RaiseLog(
+                    UpdateDialogLogLevel.Warning,
+                    "Close was rejected because AllowCloseDuringDownload is false and a download is in progress.");
                 return false;
+            }
 
             _suppressDownloadCallbacks = true;
             if (wasDownloading)
@@ -548,7 +554,7 @@ public sealed partial class UpdateDialogViewModel : ObservableObject, IDisposabl
     }
 
     /// <summary>
-    /// 「このバージョンを無視」をユーザーが選んだ際に呼ぶ。
+    /// 表示中の更新版を無視として確定する。ダイアログには無視ボタンがないため、必要なホストが自分の UI から呼ぶ。
     /// ホスト側は <see cref="UpdateDialogOptions.VersionIgnored"/> を購読して永続化する。
     /// </summary>
     public void IgnoreCurrentAvailable()

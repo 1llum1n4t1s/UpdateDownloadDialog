@@ -19,7 +19,7 @@ public enum UpdateOutcome
     /// <summary>更新は不要だった（最新版）。</summary>
     UpToDate,
 
-    /// <summary>ユーザーが「このバージョンを無視」を選んだ。</summary>
+    /// <summary>無視対象だった。自動チェックで <see cref="UpdateDialogOptions.IgnoredTagName"/> と一致したか、ホストが <see cref="UpdateDialogViewModel.IgnoreCurrentAvailable"/> を呼んだ。</summary>
     Ignored,
 
     /// <summary>呼び出し側が更新確認をキャンセルした、またはダウンロード中にユーザーが閉じる/キャンセルした。</summary>

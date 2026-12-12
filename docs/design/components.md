@@ -3,7 +3,7 @@
 | コンポーネント | 責務 | 境界 |
 |---|---|---|
 | `UpdateDialogWindow` | `ShowAsync` の入口、自動・手動チェック時の表示判断、Window 設定、閉じる処理、最終結果の返却 | 更新ロジックは `UpdateDialogViewModel`、本文 UI は `UpdateDialogView` に委譲する |
-| `UpdateDialogView` | 状態別 XAML、ダウンロード・無視・閉じる操作、`CloseRequested` の通知 | Window を直接所有しない。ホストが `TryOnClosing` で close を確定し、`WaitForDownloadCompletionAsync` で処理完了を待つ |
+| `UpdateDialogView` | 状態別 XAML、ダウンロード・閉じる操作 (操作ボタンは各状態 1 個)、`CloseRequested` の通知 | Window を直接所有しない。ホストが `TryOnClosing` で close を確定し、`WaitForDownloadCompletionAsync` で処理完了を待つ |
 | `UpdateDialogViewModel` | `UpdateState` 状態機械、Velopack 呼び出し、進捗、エラー、`UpdateOutcome` の確定 | Window の生成・表示とホスト固有の永続化を行わない。手動・自動による表示差は Window 側が担い、更新確認の状態遷移自体は同じ |
 | `UpdateDialogOptions` / `IUpdateDialogStrings` | 配色、文字列、Window 外観、無視・エラー・ログ通知などの公開カスタマイズ契約 | 永続化先やログ送信先は持たず、イベントでホストへ返す |
 | `Models/` | 状態、結果、Window モード、内部既定値の型定義 | UI と Velopack の処理を持たない |

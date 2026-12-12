@@ -55,15 +55,6 @@ public partial class UpdateDialogView : UserControl
         e.Handled = true;
     }
 
-    private void OnIgnoreVersion(object? sender, RoutedEventArgs e)
-    {
-        if (DataContext is UpdateDialogViewModel vm)
-            vm.IgnoreCurrentAvailable();
-
-        CloseRequested?.Invoke(this, EventArgs.Empty);
-        e.Handled = true;
-    }
-
     private void OnClose(object? sender, RoutedEventArgs e)
     {
         CloseRequested?.Invoke(this, EventArgs.Empty);

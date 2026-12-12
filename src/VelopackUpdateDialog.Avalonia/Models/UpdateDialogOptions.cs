@@ -26,10 +26,10 @@ public sealed class UpdateDialogOptions
     /// <summary>リサイズ挙動。既定 = <see cref="WindowResizeMode.Fixed"/>。</summary>
     public WindowResizeMode ResizeMode { get; set; } = WindowResizeMode.Fixed;
 
-    /// <summary>明示的な初期サイズ。null = ResizeMode に応じて自動 (Fixed なら SizeToContent、Resizable なら 540x200)。</summary>
+    /// <summary>明示的な初期サイズ。null = ResizeMode に応じて自動 (Fixed なら SizeToContent、Resizable なら 460x200)。</summary>
     public Size? InitialSize { get; set; }
 
-    /// <summary>リサイズ可能時の最小サイズ。幅を 540 未満にするとダウンロード進捗 UI が横クリップする可能性がある。</summary>
+    /// <summary>リサイズ可能時の最小サイズ。既定 = 460x120。幅を 460 未満にすると本文や操作ボタンが横クリップする可能性がある。</summary>
     public Size MinSize { get; set; } = UpdateDialogDefaults.MinSize;
 
     /// <summary>リサイズ可能時の最大サイズ。null = 無制限。</summary>
@@ -42,7 +42,11 @@ public sealed class UpdateDialogOptions
 
     // ---------------- 振る舞い ----------------
 
-    /// <summary>「このバージョンを無視」ボタンを表示するか。既定 = true。</summary>
+    /// <summary>
+    /// 互換のため残している設定。操作ボタンを常に 1 個に揃えたため、ダイアログに「このバージョンを無視」ボタンは表示しない。
+    /// <see cref="UpdateDialogWindow.ShowAsync"/> 経路では無視を実行できない。
+    /// View/ViewModel 層を使うホストが自分の UI から <see cref="UpdateDialogViewModel.IgnoreCurrentAvailable"/> を呼んだときだけ無視が確定する。
+    /// </summary>
     public bool AllowIgnoreVersion { get; set; } = true;
 
     /// <summary>ダウンロード中にウィンドウを閉じることを許可するか。
@@ -54,7 +58,7 @@ public sealed class UpdateDialogOptions
     /// <c>manualCheck: true</c> を指定する。既定 = true。</summary>
     public bool SuppressUpToDateOnAutoCheck { get; set; } = true;
 
-    /// <summary>「このバージョンを無視」でホスト側が永続化したタグ名を渡しておくと、
+    /// <summary>ホスト側が無視として永続化したタグ名を渡しておくと、
     /// 自動チェック時にそのタグの更新が見つかってもダイアログを一切表示しない。
     /// 手動チェック時は無視されず通常通り表示される（ユーザー主導の操作を妨げないため）。
     /// null / 空文字なら判定しない。例: <c>"v1.0.5"</c>。</summary>
@@ -62,7 +66,8 @@ public sealed class UpdateDialogOptions
 
     // ---------------- コールバック / イベント ----------------
 
-    /// <summary>ユーザーが「このバージョンを無視」を押した時に発火。
+    /// <summary>ホストが <see cref="UpdateDialogViewModel.IgnoreCurrentAvailable"/> を呼んだ時に発火。
+    /// ダイアログには無視ボタンがないため、<see cref="UpdateDialogWindow.ShowAsync"/> 経路では発火しない。
     /// ホスト側で Preferences 等への永続化を行う想定。
     /// <para>このオプションは 1 ダイアログ呼び出しにつき 1 インスタンスの利用を想定する。
     /// 同一インスタンスを使い回してハンドラを毎回登録すると、二重発火やハンドラがキャプチャした

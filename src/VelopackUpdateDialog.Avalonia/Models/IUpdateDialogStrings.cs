@@ -15,7 +15,7 @@ public interface IUpdateDialogStrings
     /// <summary>ダウンロード &amp; インストール ボタン。例: <c>Download and install</c></summary>
     string DownloadAndInstall { get; }
 
-    /// <summary>このバージョンを無視 ボタン。例: <c>Ignore this version</c></summary>
+    /// <summary>互換のため残している文字列。ダイアログには無視ボタンを表示しない。例: <c>Ignore this version</c></summary>
     string IgnoreThisVersion { get; }
 
     /// <summary>最新版である旨。例: <c>You're using the latest version.</c></summary>

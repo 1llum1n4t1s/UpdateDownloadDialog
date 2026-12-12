@@ -1,62 +1,82 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-  <!-- primary ボタン: アクセント色背景 + 白文字 -->
-  <Style Selector="Button.primary">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.AccentBrush}"/>
-    <Setter Property="Foreground" Value="White"/>
+  <!-- 操作領域のボタン: 寸法と角丸をライブラリ側で固定する。最小幅を広めに取り、
+       状態 (閉じる / ダウンロード) が変わってもボタン幅が変わらず、短い文言でも細くならないようにする -->
+  <Style Selector="Button.dialog-action">
+    <Setter Property="Background" Value="{DynamicResource UpdateDialog.ControlFillBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UpdateDialog.ForegroundBrush}"/>
     <Setter Property="BorderThickness" Value="0"/>
-    <Setter Property="Padding" Value="12,4"/>
-    <Setter Property="CornerRadius" Value="4"/>
-    <Setter Property="MinWidth" Value="80"/>
+    <Setter Property="MinWidth" Value="240"/>
+    <Setter Property="Height" Value="34"/>
+    <Setter Property="Padding" Value="16,0"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
   </Style>
 
-  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+  <Style Selector="Button.dialog-action:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UpdateDialog.ControlFillHoverBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UpdateDialog.ForegroundBrush}"/>
+  </Style>
+
+  <Style Selector="Button.dialog-action:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UpdateDialog.ControlFillHoverBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource UpdateDialog.ForegroundBrush}"/>
+    <Setter Property="Opacity" Value="0.7"/>
+  </Style>
+
+  <Style Selector="Button.dialog-action.primary">
     <Setter Property="Background" Value="{DynamicResource UpdateDialog.AccentBrush}"/>
+    <Setter Property="Foreground" Value="White"/>
+  </Style>
+
+  <Style Selector="Button.dialog-action.primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UpdateDialog.AccentBrush}"/>
+    <Setter Property="Foreground" Value="White"/>
     <Setter Property="Opacity" Value="0.85"/>
   </Style>
 
-  <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+  <Style Selector="Button.dialog-action.primary:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource UpdateDialog.AccentBrush}"/>
     <Setter Property="Opacity" Value="0.7"/>
   </Style>
 
-  <!-- secondary ボタン: 枠線付き・控えめ背景。primary と角丸/サイズ/Padding を揃え、
-       見た目をすべてライブラリ側で固定する (ホストアプリのテーマ ControlCornerRadius 等の漏れを防ぐ) -->
-  <Style Selector="Button.secondary">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.ControlFillBrush}"/>
-    <Setter Property="Foreground" Value="{DynamicResource UpdateDialog.ForegroundBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource UpdateDialog.BorderBrush}"/>
-    <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="Padding" Value="12,4"/>
-    <Setter Property="CornerRadius" Value="4"/>
-    <Setter Property="MinWidth" Value="80"/>
+  <!-- ダウンロード開始前は進捗バーの場所だけ確保して隠す (開始時に高さが変わらないように) -->
+  <Style Selector="ProgressBar.download-progress.reserved">
+    <Setter Property="Opacity" Value="0"/>
+    <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
   </Style>
 
-  <Style Selector="Button.secondary:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.ControlFillHoverBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource UpdateDialog.BorderBrush}"/>
-  </Style>
-
-  <Style Selector="Button.secondary:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.ControlFillHoverBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource UpdateDialog.BorderBrush}"/>
-    <Setter Property="Opacity" Value="0.7"/>
-  </Style>
-
-  <!-- タイトルバーの閉じるボタン: 矩形 (角丸0) に固定し、ホバー/押下背景もライブラリの色で描く。
+  <!-- タイトルバーの閉じるボタン: 矩形に固定し、ホバーは Windows 標準の赤にする。
        これでホストテーマの ControlCornerRadius / ボタンホバー色が漏れてこない -->
   <Style Selector="Button.titlebar-close">
+    <Setter Property="Width" Value="46"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource UpdateDialog.ForegroundBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+
+  <!-- × は Button.Foreground を参照するので、ホバー時の白は Button 自身へ設定する -->
+  <Style Selector="Button.titlebar-close:pointerover">
+    <Setter Property="Foreground" Value="White"/>
   </Style>
 
   <Style Selector="Button.titlebar-close:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.BorderBrush}"/>
+    <Setter Property="Background" Value="#C42B1C"/>
+    <Setter Property="Foreground" Value="White"/>
   </Style>
 
   <Style Selector="Button.titlebar-close:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.BorderBrush}"/>
-    <Setter Property="Opacity" Value="0.7"/>
+    <Setter Property="Background" Value="#C42B1C"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Opacity" Value="0.8"/>
   </Style>
 
 </Styles>
