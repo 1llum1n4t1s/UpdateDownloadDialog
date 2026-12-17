@@ -1,6 +1,6 @@
 # ビルド・検証・配布の境界
 
-`VelopackUpdateDialog.Avalonia.slnx` は配布ライブラリ、DemoApp、xUnit v3 の回帰テストから成る。回帰テストは `global.json` の `test.runner`（Microsoft.Testing.Platform）で選び、`dotnet test --project` で実行する。テスト系パッケージ（`xunit.v3` 3.2.2、`Avalonia.Headless.XUnit`、`Avalonia.Themes.Fluent`）は回帰テストプロジェクトだけが参照し、配布ライブラリの依存へ混ざらない。手順は [AGENTS.md](../../AGENTS.md#ビルド--実行コマンド) を参照する。
+`VelopackUpdateDialog.Avalonia.slnx` は配布ライブラリ、DemoApp、xUnit v3 の回帰テストから成る。回帰テストは `global.json` の `test.runner`（Microsoft.Testing.Platform）で選び、`dotnet test --project` で実行する。テスト系パッケージ（`xunit.v3` 3.2.2、`Avalonia.Headless.XUnit`、`Avalonia.Themes.Fluent`）は回帰テストプロジェクトだけが参照し、配布ライブラリの依存へ混ざらない。手順は [AGENTS.md](../../AGENTS.md#必須コマンド) を参照する。
 
 パッケージメタデータと製品バージョンは `Directory.Build.props` に集約し、pack 出力は `artifacts/` に置く。main のコミットに付けた軽量タグ `vX.Y.Z` の push または手動実行で `publish.yml` が起動し、先頭でタグであること・厳密な形・軽量タグが実行 commit を指すこと・既定ブランチの祖先であること・`Directory.Build.props` の版との一致を検査する。そのうえで配布ライブラリと回帰テストをまとめて build し、その成果物で回帰テストと pack を行う。
 
