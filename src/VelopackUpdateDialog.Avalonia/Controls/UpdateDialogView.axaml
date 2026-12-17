@@ -47,24 +47,29 @@
           </MultiBinding>
         </StackPanel.IsVisible>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-          <Path Width="16" Height="16"
-                Margin="0,0,8,0"
-                Stretch="Uniform"
-                VerticalAlignment="Center"
-                Data="{StaticResource UpdateDialog.InfoGeometry}"
-                Fill="{DynamicResource UpdateDialog.SuccessBrush}"/>
-          <TextBlock FontWeight="Bold" FontSize="14"
-                     VerticalAlignment="Center"
-                     TextTrimming="CharacterEllipsis"
-                     MaxWidth="240"
-                     Text="{Binding Strings.AvailableHeader}"/>
-          <Border Margin="6,0,0,0" Height="20" CornerRadius="10"
+        <!-- 見出しは切らずに折り返す。版タグは同じ行に収まらないときだけ次の行へ送る -->
+        <WrapPanel HorizontalAlignment="Center" ItemsAlignment="Center"
+                   ItemSpacing="6" LineSpacing="4">
+          <Grid ColumnDefinitions="Auto,*">
+            <Path Width="16" Height="16"
+                  Margin="0,0,8,0"
+                  Stretch="Uniform"
+                  VerticalAlignment="Center"
+                  Data="{StaticResource UpdateDialog.InfoGeometry}"
+                  Fill="{DynamicResource UpdateDialog.SuccessBrush}"/>
+            <TextBlock Grid.Column="1"
+                       FontWeight="Bold" FontSize="14"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Text="{Binding Strings.AvailableHeader}"/>
+          </Grid>
+          <Border Height="20" CornerRadius="10"
                   VerticalAlignment="Center"
                   Background="{DynamicResource UpdateDialog.AccentBrush}">
-            <TextBlock Margin="8,0" MaxWidth="110" TextTrimming="CharacterEllipsis" Text="{Binding AvailableTagName}" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
+            <TextBlock Margin="8,0" TextTrimming="CharacterEllipsis" Text="{Binding AvailableTagName}" FontSize="12" Foreground="White" VerticalAlignment="Center"/>
           </Border>
-        </StackPanel>
+        </WrapPanel>
 
         <!-- ダウンロード前も同じ高さを確保し、開始時に本文の高さが変わらないようにする -->
         <ProgressBar Minimum="0" Maximum="100"
