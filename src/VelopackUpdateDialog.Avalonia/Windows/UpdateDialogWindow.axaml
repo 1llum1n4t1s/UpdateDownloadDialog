@@ -33,6 +33,13 @@
       </ExperimentalAcrylicBorder.Material>
     </ExperimentalAcrylicBorder>
 
+    <!-- 白いデスクトップが透けても文字とのコントラストを保つテーマ色の膜。
+         ソリッド フォールバック時は上の SolidBackdrop に隠れる -->
+    <Border x:Name="AcrylicScrim"
+            IsHitTestVisible="False"
+            Opacity="0.5"
+            Background="{DynamicResource UpdateDialog.WindowBackground}"/>
+
     <!-- ソリッド フォールバック背景 (System chrome / アクリル非対応環境で表示) -->
     <Border x:Name="SolidBackdrop"
             IsHitTestVisible="False"

@@ -1,13 +1,12 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-  <!-- 操作領域のボタン: 寸法と角丸をライブラリ側で固定する。最小幅を広めに取り、
-       状態 (閉じる / ダウンロード) が変わってもボタン幅が変わらず、短い文言でも細くならないようにする -->
+  <!-- 操作領域のボタン: 寸法と角丸をライブラリ側で固定する。短い文言でも細くならないよう最小幅を持たせる -->
   <Style Selector="Button.dialog-action">
     <Setter Property="Background" Value="{DynamicResource UpdateDialog.ControlFillBrush}"/>
     <Setter Property="Foreground" Value="{DynamicResource UpdateDialog.ForegroundBrush}"/>
     <Setter Property="BorderThickness" Value="0"/>
-    <Setter Property="MinWidth" Value="240"/>
+    <Setter Property="MinWidth" Value="100"/>
     <Setter Property="Height" Value="34"/>
     <Setter Property="Padding" Value="16,0"/>
     <Setter Property="CornerRadius" Value="8"/>
@@ -23,22 +22,6 @@
   <Style Selector="Button.dialog-action:pressed /template/ ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource UpdateDialog.ControlFillHoverBrush}"/>
     <Setter Property="Foreground" Value="{DynamicResource UpdateDialog.ForegroundBrush}"/>
-    <Setter Property="Opacity" Value="0.7"/>
-  </Style>
-
-  <Style Selector="Button.dialog-action.primary">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.AccentBrush}"/>
-    <Setter Property="Foreground" Value="White"/>
-  </Style>
-
-  <Style Selector="Button.dialog-action.primary:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.AccentBrush}"/>
-    <Setter Property="Foreground" Value="White"/>
-    <Setter Property="Opacity" Value="0.85"/>
-  </Style>
-
-  <Style Selector="Button.dialog-action.primary:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource UpdateDialog.AccentBrush}"/>
     <Setter Property="Opacity" Value="0.7"/>
   </Style>
 

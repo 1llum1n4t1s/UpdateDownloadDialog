@@ -37,7 +37,7 @@ public sealed class UpdateDialogOptions
 
     // ---------------- テーマ / 配色 ----------------
 
-    /// <summary>アクセントカラー。Available 状態のバージョン バッジやプライマリ ボタンに反映。null = テーマの既定。</summary>
+    /// <summary>アクセントカラー。Available 状態のバージョン バッジに反映。null = テーマの既定。</summary>
     public IBrush? AccentBrush { get; set; }
 
     // ---------------- 振る舞い ----------------

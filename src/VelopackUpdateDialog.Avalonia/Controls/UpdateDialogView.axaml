@@ -34,6 +34,7 @@
                    HorizontalAlignment="Center"
                    TextAlignment="Center"
                    TextWrapping="Wrap"
+                   FontSize="14"
                    Text="{Binding Strings.CheckingMessage}"/>
       </StackPanel>
 
@@ -87,6 +88,7 @@
         <TextBlock Grid.Column="1"
                    VerticalAlignment="Center"
                    TextWrapping="Wrap"
+                   FontSize="14"
                    Text="{Binding Strings.UpToDateMessage}"/>
       </Grid>
 
@@ -108,6 +110,7 @@
         </Grid>
 
         <TextBlock Text="{Binding ErrorMessage}"
+                   FontSize="14"
                    Margin="0,8,0,0"
                    HorizontalAlignment="Center"
                    TextAlignment="Center"
@@ -116,29 +119,30 @@
 
     </Grid>
 
-    <!-- 操作領域: 中央寄せ。ボタンのない状態でも 1 行分の高さを確保する -->
-    <Panel Grid.Row="1" Margin="24,0,24,14" MinHeight="34">
+    <!-- 操作領域: 右寄せ。ボタンのない状態でも 1 行分の高さを確保する -->
+    <Panel Grid.Row="1" Margin="24,14" MinHeight="34">
 
-      <!-- 操作ボタンは常に 1 個に揃え、状態や設定でボタン行の幅が変わらないようにする。
+      <!-- 操作ボタンは常に 1 個に揃える。
            キャンセル・見送りはタイトルバーの閉じるボタン (または Esc) で行う。 -->
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
                   IsVisible="{Binding IsAvailable}">
         <Button x:Name="BtnDownload"
                 AutomationProperties.Name="{Binding Strings.DownloadAndInstall}"
-                Classes="dialog-action primary"
+                Classes="dialog-action"
                 Click="OnDownloadAndInstall">
           <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
             <Path Width="12" Height="12" Margin="0,0,8,0" Stretch="Uniform" VerticalAlignment="Center"
                   Data="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"
-                  Fill="White"/>
+                  Fill="{DynamicResource UpdateDialog.ForegroundBrush}"/>
             <TextBlock Text="{Binding Strings.DownloadAndInstall}"
-                       VerticalAlignment="Center" Foreground="White"/>
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource UpdateDialog.ForegroundBrush}"/>
           </StackPanel>
         </Button>
       </StackPanel>
 
       <Button Classes="dialog-action"
-              HorizontalAlignment="Center"
+              HorizontalAlignment="Right"
               Click="OnClose"
               Content="{Binding Strings.Close}">
         <Button.IsVisible>

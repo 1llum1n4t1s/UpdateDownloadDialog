@@ -6,8 +6,8 @@
     <!-- Light -->
     <ResourceDictionary x:Key="Light">
       <Color x:Key="UpdateDialog.WindowBackgroundColor">#FFF3F3F3</Color>
-      <!-- 本文を載せる角丸の面 -->
-      <Color x:Key="UpdateDialog.SurfaceColor">#FFFBFBFB</Color>
+      <!-- 本文を載せる角丸の面 (背景のアクリルが透ける半透明) -->
+      <Color x:Key="UpdateDialog.SurfaceColor">#CCFBFBFB</Color>
       <Color x:Key="UpdateDialog.BorderColor">#FFDDDDDD</Color>
       <Color x:Key="UpdateDialog.ForegroundColor">#FF202020</Color>
       <Color x:Key="UpdateDialog.AccentColor">#FF0066FF</Color>
@@ -31,11 +31,11 @@
     <!-- Dark -->
     <ResourceDictionary x:Key="Dark">
       <Color x:Key="UpdateDialog.WindowBackgroundColor">#FF1C1C1C</Color>
-      <!-- 本文を載せる角丸の面 -->
-      <Color x:Key="UpdateDialog.SurfaceColor">#FF262626</Color>
+      <!-- 本文を載せる角丸の面 (背景のアクリルが透ける半透明) -->
+      <Color x:Key="UpdateDialog.SurfaceColor">#99262626</Color>
       <Color x:Key="UpdateDialog.BorderColor">#FF3F3F3F</Color>
       <Color x:Key="UpdateDialog.ForegroundColor">#FFE0E0E0</Color>
-      <!-- 白文字 (バッジ・ダウンロードボタン) とのコントラスト 5.2:1 (WCAG AA 4.5:1 以上) -->
+      <!-- 白文字 (バッジ) とのコントラスト 5.2:1 (WCAG AA 4.5:1 以上) -->
       <Color x:Key="UpdateDialog.AccentColor">#FF2563EB</Color>
       <Color x:Key="UpdateDialog.SuccessColor">#FF4FCB7A</Color>
       <Color x:Key="UpdateDialog.ErrorColor">#FFFF6B6B</Color>

@@ -24,8 +24,8 @@ public partial class UpdateDialogView : UserControl
     }
 
     // Options.AccentBrush が指定されていれば、テーマリソース UpdateDialog.AccentBrush を
-    // コントロール単位で上書きする。これでアクセント色がバッジ・primary ボタン双方へ
-    // 一貫して反映される (XAML 側は素の DynamicResource を引くだけでよい)。
+    // コントロール単位で上書きする。これでアクセント色がバッジへ
+    // 反映される (XAML 側は素の DynamicResource を引くだけでよい)。
     // 旧実装の Binding TargetNullValue 内 DynamicResource は Avalonia では解決されず、
     // 既定 (AccentBrush=null) のときバッジ背景が透明になり、ライトテーマで白文字が消えていた。
     private void OnDataContextChanged(object? sender, EventArgs e)
