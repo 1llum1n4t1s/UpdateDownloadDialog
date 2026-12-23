@@ -13,7 +13,7 @@ Avalonia 12 / `net11.0` のホストアプリへ Velopack の更新確認 UI と
 - `UpdateDialogWindow`: `ShowAsync` の入口、表示判断、閉じる処理、結果返却。
 - `UpdateDialogView`: 状態別 XAML と操作。Window を所有しない。
 - `UpdateDialogViewModel`: `UpdateState` 状態機械、Velopack 呼び出し、`UpdateOutcome` の確定。
-- `UpdateDialogOptions` / `IUpdateDialogStrings`: 公開カスタマイズ契約。永続化・ログ送信はイベントでホストへ返す。
+- `UpdateDialogOptions` / `IUpdateDialogStrings`: 文字列と振る舞いの公開カスタマイズ契約。永続化・ログ送信はイベントでホストへ返す。
 
 依存方向は Window → View → ViewModel で、更新ロジックは ViewModel に集約する。各部品の境界、DemoApp、回帰テスト、外部依存は [components.md](docs/design/components.md) を参照する。
 
@@ -26,12 +26,12 @@ Avalonia 12 / `net11.0` のホストアプリへ Velopack の更新確認 UI と
 - PackageId は `VelopackUpdateDialog.Avalonia`、AssemblyName・RootNamespace・公開 namespace は `VelopackUpdateDialog`。
 - すべての `UpdateState` は表示パネルに対応し、終了結果は状態とは別の `UpdateOutcome` で表す。確認の再入防止・再利用時のリセット・操作世代・キャンセルの意味は [state-machine.md](docs/design/state-machine.md) を参照する。
 - 適用開始と Window close は同じ同期 gate で順序を確定し、close または破棄の後は callback で状態・結果・イベントを更新しない。`ShowAsync` は所有する処理の完了を待つ。詳細は [threading-cancellation.md](docs/design/threading-cancellation.md) を参照する。
-- Custom chrome は acrylic と不透明背景を環境に応じて切り替え、System chrome はソリッド背景を使う。外観とアクセシビリティは [window-appearance.md](docs/design/window-appearance.md) を参照する。
+- 外観はライブラリ側で固定し、ホストからは文字列と振る舞いだけを変えられる。背景は acrylic と不透明を環境に応じて切り替える。外観の詳細とアクセシビリティは [window-appearance.md](docs/design/window-appearance.md) を参照する。
 - URL から作る `UpdateManager` は絶対 HTTPS かつ `github.com` に限る。他はホストが注入する。
 
 ## 採用した設計判断
 
-3 レイヤー公開、状態機械の ViewModel 集約、自動チェックの先行実行、ダウンロードの追跡タスク化、永続化のイベント境界、PackageId と namespace の分離、chrome の選択制。理由とトレードオフは [design-decisions.md](docs/design/design-decisions.md) を参照する。
+3 レイヤー公開、状態機械の ViewModel 集約、自動チェックの先行実行、ダウンロードの追跡タスク化、永続化のイベント境界、PackageId と namespace の分離、外観の固定。理由とトレードオフは [design-decisions.md](docs/design/design-decisions.md) を参照する。
 
 ## ビルド・検証・配布の境界
 

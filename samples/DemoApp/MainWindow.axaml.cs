@@ -127,18 +127,6 @@ public partial class MainWindow : Window
         });
     }
 
-    private void OnShowResizableSystem(object? sender, RoutedEventArgs e)
-    {
-        var options = new UpdateDialogOptions
-        {
-            ResizeMode = WindowResizeMode.Resizable,
-            ChromeMode = WindowChromeMode.System,
-            InitialSize = new Size(600, 240),
-            MinSize = new Size(540, 160),
-        };
-        ShowWithState(UpdateState.Available, vm => vm.AvailableTagName = "v2.0.0", options);
-    }
-
     private void OnShowJapanese(object? sender, RoutedEventArgs e)
     {
         var options = new UpdateDialogOptions

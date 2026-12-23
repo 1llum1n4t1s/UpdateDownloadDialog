@@ -25,7 +25,7 @@
   </Window.Styles>
 
   <Panel>
-    <!-- アクリル背景 (System chrome 時はコードビハインドで IsVisible=False) -->
+    <!-- アクリル背景 (効かない環境ではコードビハインドで IsVisible=False) -->
     <ExperimentalAcrylicBorder x:Name="AcrylicBackdrop" IsHitTestVisible="False">
       <ExperimentalAcrylicBorder.Material>
         <ExperimentalAcrylicMaterial BackgroundSource="Digger"
@@ -40,7 +40,7 @@
             Opacity="0.5"
             Background="{DynamicResource UpdateDialog.WindowBackground}"/>
 
-    <!-- ソリッド フォールバック背景 (System chrome / アクリル非対応環境で表示) -->
+    <!-- ソリッド フォールバック背景 (アクリルが効かない環境で表示) -->
     <Border x:Name="SolidBackdrop"
             IsHitTestVisible="False"
             IsVisible="False"
@@ -48,7 +48,7 @@
 
     <Grid RowDefinitions="Auto,*">
 
-      <!-- カスタム タイトルバー (ChromeMode == Custom 時) -->
+      <!-- 独自タイトルバー -->
       <Grid Grid.Row="0" Height="32" x:Name="CustomTitleBar"
             ColumnDefinitions="*,Auto"
             Background="Transparent"

@@ -124,12 +124,12 @@
 
     </Grid>
 
-    <!-- 操作領域: 右寄せ。ボタンのない状態でも 1 行分の高さを確保する -->
+    <!-- 操作領域: 中央寄せ。ボタンのない状態でも 1 行分の高さを確保する -->
     <Panel Grid.Row="1" Margin="24,14" MinHeight="34">
 
       <!-- 操作ボタンは常に 1 個に揃える。
            キャンセル・見送りはタイトルバーの閉じるボタン (または Esc) で行う。 -->
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
                   IsVisible="{Binding IsAvailable}">
         <Button x:Name="BtnDownload"
                 AutomationProperties.Name="{Binding Strings.DownloadAndInstall}"
@@ -147,7 +147,7 @@
       </StackPanel>
 
       <Button Classes="dialog-action"
-              HorizontalAlignment="Right"
+              HorizontalAlignment="Center"
               Click="OnClose"
               Content="{Binding Strings.Close}">
         <Button.IsVisible>

@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -28,7 +27,7 @@ public partial class UpdateDialogWindow : Window
         DataContext = viewModel;
         _viewModel = viewModel;
 
-        ApplyOptions(viewModel.Options);
+        ApplyAppearance();
         AttachBackdrop();
 
         // View からの閉じる要求を受けて Close する
@@ -67,7 +66,7 @@ public partial class UpdateDialogWindow : Window
     /// </summary>
     /// <param name="owner">親ウィンドウ。null の場合は <see cref="Window.Show(Window)"/> ではなく <see cref="Window.Show()"/> で表示。</param>
     /// <param name="manager">既存の <see cref="UpdateManager"/>。</param>
-    /// <param name="options">表示・振る舞いオプション。</param>
+    /// <param name="options">文字列・振る舞いオプション。</param>
     /// <param name="manualCheck">手動チェックなら true (最新版でも結果ダイアログを残す)。</param>
     /// <param name="cancellationToken">チェック処理用キャンセル トークン。</param>
     public static async Task<UpdateDialogResult> ShowAsync(
@@ -267,70 +266,21 @@ public partial class UpdateDialogWindow : Window
         base.OnClosed(e);
     }
 
-    private void ApplyOptions(UpdateDialogOptions options)
+    // 外観はホストの設定によらず固定する。
+    private void ApplyAppearance()
     {
-        // chrome
-        switch (options.ChromeMode)
-        {
-            case WindowChromeMode.System:
-                // OS タイトルバーとアクリル背景は視覚的に両立しないので、
-                // System モード時はアクリルを Off にしてソリッド背景に戻す。
-                ExtendClientAreaToDecorationsHint = false;
-                WindowDecorations = WindowDecorations.Full;
-                CustomTitleBar.IsVisible = false;
-                DialogSurface.Margin = new Thickness(6);
-                TransparencyLevelHint = [WindowTransparencyLevel.None];
-                AcrylicBackdrop.IsVisible = false;
-                SolidBackdrop.IsVisible = true;
-                break;
+        ExtendClientAreaToDecorationsHint = true;
+        ExtendClientAreaTitleBarHeightHint = -1;
+        WindowDecorations = WindowDecorations.BorderOnly;
 
-            case WindowChromeMode.Custom:
-                ExtendClientAreaToDecorationsHint = true;
-                ExtendClientAreaTitleBarHeightHint = -1;
-                WindowDecorations = WindowDecorations.BorderOnly;
-                CustomTitleBar.IsVisible = true;
-                // XAML 側のアクリル背景をそのまま使う (TransparencyLevelHint は XAML で指定済み)
-                break;
-        }
-
-        // サイズ
-        switch (options.ResizeMode)
-        {
-            case WindowResizeMode.Fixed:
-                SizeToContent = SizeToContent.WidthAndHeight;
-                CanResize = false;
-                if (options.InitialSize is { } fixedSize)
-                {
-                    SizeToContent = SizeToContent.Manual;
-                    Width = fixedSize.Width;
-                    Height = fixedSize.Height;
-                }
-                else
-                {
-                    // 幅を全状態で固定し、状態遷移 (Checking→UpToDate 等) のたびに
-                    // ウィンドウ幅が変わって揺れるのを防ぐ。高さはコンテンツに追従させる
-                    // (本文の最小高さと操作領域の高さは UpdateDialogView 側で確保している)。
-                    // macOS の SizeToContent が幅を racy に狭く取り違える問題もこの固定で避けられる。
-                    MinWidth = UpdateDialogDefaults.ContentWidth;
-                    MaxWidth = UpdateDialogDefaults.ContentWidth;
-                }
-                break;
-
-            case WindowResizeMode.Resizable:
-                SizeToContent = SizeToContent.Manual;
-                CanResize = true;
-                var init = options.InitialSize ?? UpdateDialogDefaults.InitialSize;
-                Width = init.Width;
-                Height = init.Height;
-                MinWidth = options.MinSize.Width;
-                MinHeight = options.MinSize.Height;
-                if (options.MaxSize is { } max)
-                {
-                    MaxWidth = max.Width;
-                    MaxHeight = max.Height;
-                }
-                break;
-        }
+        // 幅を全状態で固定し、状態遷移 (Checking→UpToDate 等) のたびに
+        // ウィンドウ幅が変わって揺れるのを防ぐ。高さはコンテンツに追従させる
+        // (本文の最小高さと操作領域の高さは UpdateDialogView 側で確保している)。
+        // macOS の SizeToContent が幅を racy に狭く取り違える問題もこの固定で避けられる。
+        SizeToContent = SizeToContent.WidthAndHeight;
+        CanResize = false;
+        MinWidth = UpdateDialogDefaults.ContentWidth;
+        MaxWidth = UpdateDialogDefaults.ContentWidth;
     }
 
     // 背景レイヤー (アクリル / ソリッド) の制御を取り付ける。
@@ -350,8 +300,7 @@ public partial class UpdateDialogWindow : Window
 
     // アクリルが実際に効かない環境 (RDP / 透過 OFF / 非対応) ではテーマ色のソリッド背景へ
     // フォールバックする。アクリルの背後は不透明黒で、特にライトテーマでは薄い背景色が
-    // くすんだ灰色に見えてしまうため。System chrome は ApplyOptions で既にソリッド化済みだが、
-    // ここで評価しても結果は一致するので一本化する。
+    // くすんだ灰色に見えてしまうため。
     private void UpdateBackdrop()
     {
         var useOpaque = AcrylicFallbackHelper.ShouldUseOpaqueBackground(this);

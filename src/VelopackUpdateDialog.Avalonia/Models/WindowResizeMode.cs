@@ -1,13 +1,16 @@
+using System.ComponentModel;
+
 namespace VelopackUpdateDialog;
 
 /// <summary>
-/// ダイアログのリサイズ挙動。
+/// 互換のため残している型。どの値を指定しても、ダイアログは固定サイズで表示する。
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum WindowResizeMode
 {
-    /// <summary>固定サイズ。<c>SizeToContent=WidthAndHeight</c> + <c>CanResize=False</c>。デフォルト。</summary>
+    /// <summary>固定サイズ。常にこの表示になる。</summary>
     Fixed,
 
-    /// <summary>可変サイズ。<c>CanResize=True</c> + <c>MinSize</c>/<c>MaxSize</c> を尊重。</summary>
+    /// <summary>指定しても無視される。</summary>
     Resizable,
 }

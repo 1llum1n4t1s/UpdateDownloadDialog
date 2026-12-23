@@ -8,7 +8,7 @@ Avalonia 12 で動く **Velopack 自動更新ダイアログ**。`Window` / `Use
 dotnet add package VelopackUpdateDialog.Avalonia
 ```
 
-依存: `Avalonia 12.2.1+`, `CommunityToolkit.Mvvm 8.4.2+`, `Velopack 1.2.161+`, TFM `net11.0`。
+依存: `Avalonia 12.2.2+`, `CommunityToolkit.Mvvm 8.4.2+`, `Velopack 1.2.161+`, TFM `net11.0`。
 
 > PackageId は `VelopackUpdateDialog.Avalonia`、C# namespace は `VelopackUpdateDialog`（`.Avalonia` なし）。将来の WPF/WinForms 派生との namespace 共有を見越した設計。
 
@@ -31,9 +31,6 @@ await UpdateDialogWindow.ShowAsync(parentWindow, mgr, manualCheck: true);
 var options = new UpdateDialogOptions
 {
     Strings = new MyJapaneseStrings(),      // IUpdateDialogStrings 実装（例: samples/DemoApp/MainWindow.axaml.cs）
-    ResizeMode = WindowResizeMode.Fixed,    // 既定。可変は Resizable + InitialSize / MinSize / MaxSize
-    ChromeMode = WindowChromeMode.Custom,   // OS フレームなら System
-    AccentBrush = Brushes.DodgerBlue,       // バージョンバッジの色（操作ボタンには反映しない）
     AllowCloseDuringDownload = true,
     SuppressUpToDateOnAutoCheck = true,     // false なら最新版でも表示
     IgnoredTagName = Preferences.IgnoreUpdateTag,   // 自動チェック時、このタグの更新を無視
@@ -44,6 +41,8 @@ options.ErrorOccurred += ex => HandleUpdateFailure(ex);
 var result = await UpdateDialogWindow.ShowAsync(parentWindow, mgr, options, manualCheck: true);
 // result.Outcome: Updated / UpToDate / Ignored / Cancelled / Failed (result.Error) / Closed
 ```
+
+変更できるのは文字列と振る舞いだけで、配色・サイズ・フレーム・ボタン配置はどのアプリでも同じになるよう固定している。`ChromeMode`・`ResizeMode`・`InitialSize`・`MinSize`・`MaxSize`・`AccentBrush` は既存コードのビルドを壊さないために残しており、設定しても無視される。
 
 ## レイヤー別の提供
 

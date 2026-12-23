@@ -77,13 +77,14 @@ public sealed partial class UpdateDialogViewModel : ObservableObject, IDisposabl
 
     // ---------------- 公開プロパティ ----------------
 
-    /// <summary>表示・振る舞いオプション (読み取り専用)。</summary>
+    /// <summary>文字列・振る舞いオプション (読み取り専用)。</summary>
     public UpdateDialogOptions Options { get; }
 
     /// <summary>解決された文字列セット。XAML バインディング用。</summary>
     public IUpdateDialogStrings Strings => Options.ResolvedStrings;
 
-    /// <summary>アクセントカラー。null の場合はテーマ既定。</summary>
+    /// <summary>互換のため残している値。表示には使わない。</summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public IBrush? AccentBrush => Options.AccentBrush;
 
     /// <summary><see cref="UpdateDialogOptions.AllowIgnoreVersion"/> の値。ダイアログには無視ボタンを表示しない。</summary>

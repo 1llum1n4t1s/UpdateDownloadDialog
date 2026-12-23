@@ -1,13 +1,16 @@
+using System.ComponentModel;
+
 namespace VelopackUpdateDialog;
 
 /// <summary>
-/// ウィンドウのフレーム描画モード。
+/// 互換のため残している型。どの値を指定しても、ダイアログは独自タイトルバーで表示する。
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum WindowChromeMode
 {
-    /// <summary>OS 標準フレームを使う。タイトルバー / 最小化・閉じるボタンは OS 提供。</summary>
+    /// <summary>指定しても無視される。</summary>
     System,
 
-    /// <summary>独自のタイトルバーを描画する borderless 風モード。</summary>
+    /// <summary>独自のタイトルバー。常にこの表示になる。</summary>
     Custom,
 }

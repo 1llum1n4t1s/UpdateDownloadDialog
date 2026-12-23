@@ -1,11 +1,12 @@
 using System;
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Media;
 
 namespace VelopackUpdateDialog;
 
 /// <summary>
-/// <see cref="UpdateDialogWindow"/> / <see cref="UpdateDialogView"/> をカスタマイズするためのオプション集。
+/// 更新ダイアログの文字列と振る舞いを指定するオプション集。外観 (配色・サイズ・フレーム) は変更できない。
 /// 全プロパティに既定値があるため、ホスト側は差し替えたい項目だけ設定すれば良い。
 /// </summary>
 public sealed class UpdateDialogOptions
@@ -18,26 +19,32 @@ public sealed class UpdateDialogOptions
     /// <summary>解決された文字列セット (null セーフ アクセサ)。</summary>
     public IUpdateDialogStrings ResolvedStrings => Strings ?? DefaultStrings.Instance;
 
-    // ---------------- ウィンドウ chrome / サイズ ----------------
+    // ---------------- 外観 (互換のため残した無効な設定) ----------------
+    // 外観はどのホストでも同じにするためライブラリ側で固定する。
+    // 既存ホストのビルドを壊さないよう型とプロパティだけを残し、値はどこからも参照しない。
 
-    /// <summary>ウィンドウのフレーム描画モード。既定 = <see cref="WindowChromeMode.Custom"/>。</summary>
+    /// <summary>互換のため残している設定。値は無視され、常に独自タイトルバーで表示する。</summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public WindowChromeMode ChromeMode { get; set; } = WindowChromeMode.Custom;
 
-    /// <summary>リサイズ挙動。既定 = <see cref="WindowResizeMode.Fixed"/>。</summary>
+    /// <summary>互換のため残している設定。値は無視され、常に固定サイズで表示する。</summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public WindowResizeMode ResizeMode { get; set; } = WindowResizeMode.Fixed;
 
-    /// <summary>明示的な初期サイズ。null = ResizeMode に応じて自動 (Fixed なら SizeToContent、Resizable なら 460x200)。</summary>
+    /// <summary>互換のため残している設定。値は無視される。</summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public Size? InitialSize { get; set; }
 
-    /// <summary>リサイズ可能時の最小サイズ。既定 = 460x120。幅を 460 未満にすると本文や操作ボタンが横クリップする可能性がある。</summary>
-    public Size MinSize { get; set; } = UpdateDialogDefaults.MinSize;
+    /// <summary>互換のため残している設定。値は無視される。</summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public Size MinSize { get; set; } = new(UpdateDialogDefaults.ContentWidth, 120);
 
-    /// <summary>リサイズ可能時の最大サイズ。null = 無制限。</summary>
+    /// <summary>互換のため残している設定。値は無視される。</summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public Size? MaxSize { get; set; }
 
-    // ---------------- テーマ / 配色 ----------------
-
-    /// <summary>アクセントカラー。Available 状態のバージョン バッジに反映。null = テーマの既定。</summary>
+    /// <summary>互換のため残している設定。値は無視され、バージョン バッジは常にテーマ既定の色で表示する。</summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public IBrush? AccentBrush { get; set; }
 
     // ---------------- 振る舞い ----------------
