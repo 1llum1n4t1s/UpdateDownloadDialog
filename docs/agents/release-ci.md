@@ -23,5 +23,6 @@
 [dependabot-auto-merge.yml](../../.github/workflows/dependabot-auto-merge.yml) は、`Dependency validation` の完了などを契機に既定ブランチ上で動き、CI に成功した Dependabot PR をマージする。変更時は次を維持する。
 
 - `pull_request_target` を起動条件にせず、PR のコードを実行しない（書き込み権限を持つ workflow で未検証のコードを動かさないため）。
+- `patches/` 配下の変更と、`package.json` の依存の固定・差し替え定義（`overrides`・`resolutions`・`patchedDependencies`、pnpm の同等項目）、`trustedDependencies`、`workspaces` の変更は、自動マージせず手動確認にする（依存の中身やインストール時の挙動が変わりうるため）。`package.json` を読めない場合も保留する。
 - 判定ジョブは読み取り権限だけとし、書き込み権限はマージと、マージ後の workflow 起動のジョブに限る。
 - `GITHUB_TOKEN` によるマージでは push トリガーの CI が起動しない。マージ後に既定ブランチで動かす workflow は `post_merge_workflows` に列挙し、対象側に `workflow_dispatch` を持たせる（現在は空）。
